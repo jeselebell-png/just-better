@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Better | Jacob Bell</title>
+  <style>
+    :root{
+      --bg:#f4f1ea;
+      --panel:#efebe3;
+      --text:#26303a;
+      --muted:#5c6670;
+      --line:#d7d0c4;
+      --accent:#2f4a63;
+      --button:#24394b;
+      --white:#ffffff;
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.45;
+    }
+
+    a{color:var(--accent);}
+    img{max-width:100%; display:block;}
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(244,241,234,.95);
+      backdrop-filter: blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav-wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:18px 28px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      font-size:2rem;
+      text-decoration:none;
+      color:var(--text);
+    }
+
+    .nav{
+      display:flex;
+      gap:28px;
+      flex-wrap:wrap;
+    }
+
+    .nav a{
+      text-decoration:none;
+      color:var(--text);
+      font-size:1.05rem;
+    }
+
+    .nav a:hover{
+      color:var(--accent);
+    }
+
+    .section{
+      max-width:1200px;
+      margin:0 auto;
+      padding:48px 28px 72px;
+    }
+
+    .hero{
+      padding-top:32px;
+    }
+
+    .hero-card{
+      position:relative;
+      min-height:75vh;
+      border-radius:8px;
+      overflow:hidden;
+      background:
+        linear-gradient(rgba(15,20,24,.48), rgba(15,20,24,.48)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px;
+    }
+
+    .hero-content{
+      color:var(--white);
+      max-width:950px;
+      text-shadow:0 3px 16px rgba(0,0,0,.35);
+    }
+
+    .hero-kicker{
+      font-size:clamp(1.5rem, 3vw, 3rem);
+      margin:0 0 12px;
+    }
+
+    .hero-title{
+      font-size:clamp(2.7rem, 7vw, 6rem);
+      line-height:1.06;
+      margin:0;
+      font-weight:500;
+    }
+
+    .hero-subtitle{
+      font-size:clamp(2rem, 5vw, 4.3rem);
+      line-height:1.1;
+      margin:18px 0 0;
+      font-weight:500;
+    }
+
+    .hero-actions{
+      margin-top:28px;
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 22px;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:1rem;
+      transition:.2s ease;
+      border:1px solid transparent;
+    }
+
+    .btn-primary{
+      background:var(--white);
+      color:#1c2430;
+    }
+
+    .btn-secondary{
+      background:transparent;
+      color:var(--white);
+      border-color:rgba(255,255,255,.75);
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+    }
+
+    .panel{
+      background:var(--panel);
+      border-radius:8px;
+      padding:40px;
+      border:1px solid var(--line);
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:40px;
+      align-items:start;
+    }
+
+    .section-title{
+      font-size:clamp(2.6rem, 6vw, 5rem);
+      margin:0 0 24px;
+      line-height:1;
+      font-weight:500;
+    }
+
+    .lead{
+      font-size:1.18rem;
+      max-width:58ch;
+      color:var(--muted);
+      margin-bottom:24px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .info-list{
+      display:grid;
+      gap:22px;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      font-size:1.05rem;
+    }
+
+    .info-list strong{
+      display:block;
+      margin-bottom:4px;
+      color:var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size:1.12rem;
+    }
+
+    .image-card{
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:#ddd;
+      min-height:320px;
+    }
+
+    .image-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .resume-grid{
+      display:grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap:40px;
+      align-items:start;
+    }
+
+    .resume-copy{
+      font-family: Arial, Helvetica, sans-serif;
+      font-size:1.05rem;
+    }
+
+    .resume-copy h3{
+      font-family: Georgia, "Times New Roman", serif;
+      margin:28px 0 10px;
+      font-size:1.4rem;
+    }
+
+    .resume-copy ul{
+      padding-left:20px;
+      margin:0;
+    }
+
+    .resume-copy li{
+      margin-bottom:10px;
+    }
+
+    .resume-sheet{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:28px;
+      box-shadow:0 12px 28px rgba(0,0,0,.05);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .resume-name{
+      font-size:2rem;
+      margin:0 0 8px;
+      color:var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .resume-meta{
+      margin-bottom:20px;
+      color:var(--muted);
+      font-size:.98rem;
+    }
+
+    .resume-sheet h4{
+      font-size:1.05rem;
+      margin:20px 0 8px;
+      color:var(--accent);
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .resume-sheet p, .resume-sheet li{
+      font-size:.98rem;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .contact-card{
+      font-family: Arial, Helvetica, sans-serif;
+      font-size:1.12rem;
+    }
+
+    .contact-card p{
+      margin:16px 0;
+    }
+
+    .footer{
+      border-top:1px solid var(--line);
+      padding:24px 28px 50px;
+      max-width:1200px;
+      margin:0 auto;
+      color:var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    @media (max-width: 900px){
+      .two-col,.resume-grid,.contact-grid{
+        grid-template-columns:1fr;
+      }
+      .panel{padding:28px;}
+      .section{padding:32px 18px 48px;}
+      .nav-wrap{padding:16px 18px;}
+      .brand{font-size:1.7rem;}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home">Just Better</a>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#resume">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME / HERO -->
+    <section class="section hero" id="home">
+      <div class="hero-card">
+        <div class="hero-content">
+          <p class="hero-kicker">CEO: Jacob Bell</p>
+          <h1 class="hero-title">Just Better @ just believing</h1>
+          <p class="hero-subtitle">The real JB is at your service</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Contact Me</a>
+            <a class="btn btn-secondary" href="#resume">View Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES / ABOUT ME -->
+    <section class="section" id="services">
+      <div class="panel two-col">
+        <div>
+          <h2 class="section-title">About Me</h2>
+          <p class="lead">
+            Communication-focused, creative, and people-centered. I bring energy, presentation skills,
+            and a strong eye for media, branding, and live engagement.
+          </p>
+
+          <div class="info-list">
+            <div>
+              <strong>My Academic Background</strong>
+              Senior major in Communication Studies at LSU.
+            </div>
+
+            <div>
+              <strong>My Interests</strong>
+              Music, art, poetry, stargazing, and cloud watching.
+            </div>
+
+            <div>
+              <strong>My Strengths</strong>
+              Advertising, public relations, public speaking, creative media, and audience engagement.
+            </div>
+
+            <div>
+              <strong>Areas of Focus</strong>
+              Supporting your needs with communication, creativity, and a service-first mindset.
+            </div>
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1517093911940-08cb5b3952e7?auto=format&fit=crop&w=1200&q=80" alt="Colorful candy display" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT / RESUME -->
+    <section class="section" id="resume">
+      <div class="panel resume-grid">
+        <div>
+          <h2 class="section-title">Resume</h2>
+          <div class="resume-copy">
+            <p><a href="https://www.linkedin.com/in/jacob-bell-6b85a2271/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></p>
+
+            <h3>Skills</h3>
+            <ul>
+              <li>Adobe Premiere Pro, Adobe Photoshop, Adobe Illustrator, Adobe After Effects</li>
+              <li>Microsoft Excel, Word, PowerPoint</li>
+              <li>Website development and social media management</li>
+              <li>CapCut Pro and DSLR photography</li>
+              <li>Furniture assembly and hands-on production support</li>
+            </ul>
+
+            <h3>Activities</h3>
+            <ul>
+              <li>Mobile DJ</li>
+              <li>Corporate events</li>
+              <li>Audio technician</li>
+              <li>Emcee for corporate events</li>
+              <li>Content creation</li>
+            </ul>
+          </div>
+        </div>
+
+        <article class="resume-sheet">
+          <h3 class="resume-name">Jacob Bell</h3>
+          <div class="resume-meta">
+            Houston, Texas · (346) 874-0899 · jeselebell@gmail.com
+          </div>
+
+          <p><strong>Business Development &amp; Operations Intern</strong></p>
+
+          <h4>Education</h4>
+          <p>
+            Louisiana State University (LSU), Baton Rouge, LA<br/>
+            Communication Studies (B.A.)<br/>
+            Expected Graduation: August 2026 · GPA: 3.10
+          </p>
+
+          <p>
+            Relevant Coursework: Public Speaking, Advanced Public Speaking, Communications &amp; Race,
+            Small Group Communication, Interpersonal Communication, Fundamentals of Communication,
+            Contemporary Theories of Communication, Computer Mediated Communication
+          </p>
+
+          <h4>Experience</h4>
+          <p><strong>Advantous Consulting LLC — External Affairs Intern</strong><br/>Baton Rouge, Louisiana · October 2024 – Present</p>
+          <ul>
+            <li>Assisted with Salesforce setup and CRM organization.</li>
+            <li>Analyzed social media performance and provided insights for improvement.</li>
+            <li>Supported business development initiatives and economic research.</li>
+            <li>Collected and summarized feedback from events, conferences, and speaking engagements.</li>
+            <li>Helped track state tax policy data and payroll-related information.</li>
+            <li>Managed LinkedIn content and contributed photography for company website.</li>
+          </ul>
+
+          <p><strong>Target — Overnight Inbound Associate</strong><br/>December 2022 – Present</p>
+          <ul>
+            <li>Unloaded and processed truck shipments and stocked merchandise to the sales floor.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT -->
+    <section class="section" id="contact">
+      <div class="panel contact-grid">
+        <div>
+          <h2 class="section-title">Contact Us</h2>
+          <div class="contact-card">
+            <p><a href="mailto:jeselebell@gmail.com">jeselebell@gmail.com</a></p>
+            <p>Instagram: jxcobbell</p>
+            <p>(346) 874-0899</p>
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?auto=format&fit=crop&w=1200&q=80" alt="Water tower style contact image" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Just Better · Jacob Bell · Built as a publish-ready single-page website mockup
+  </footer>
+</body>
+</html>
